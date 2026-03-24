@@ -23,7 +23,7 @@ class RegisterView(generics.CreateAPIView):
 class DepartmentViewSet(viewsets.ModelViewSet):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     search_fields = ['name']
 
     @action(detail=True, methods=['get'])
@@ -35,7 +35,7 @@ class DepartmentViewSet(viewsets.ModelViewSet):
 
 class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.select_related('department', 'manager').prefetch_related('direct_reports')
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     filterset_fields = ['department', 'status', 'employment_type']
     search_fields = ['first_name', 'last_name', 'email', 'job_title', 'employee_id']
     ordering = ['last_name', 'first_name']
@@ -71,7 +71,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 class LeaveRequestViewSet(viewsets.ModelViewSet):
     queryset = LeaveRequest.objects.select_related('employee')
     serializer_class = LeaveRequestSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     filterset_fields = ['employee', 'status', 'leave_type']
     ordering = ['-created_at']
 
@@ -93,19 +93,19 @@ class LeaveRequestViewSet(viewsets.ModelViewSet):
 class AnnouncementViewSet(viewsets.ModelViewSet):
     queryset = Announcement.objects.select_related('author', 'department').order_by('-published_at')
     serializer_class = AnnouncementSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     filterset_fields = ['priority', 'department']
 
 
 class OnboardingTaskViewSet(viewsets.ModelViewSet):
     queryset = OnboardingTask.objects.select_related('assigned_to', 'new_employee')
     serializer_class = OnboardingTaskSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     filterset_fields = ['status', 'new_employee', 'assigned_to']
 
 
 class DashboardView(generics.GenericAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request):
         today = date.today()

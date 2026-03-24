@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Users, GitBranch, Calendar, Megaphone, ClipboardList, LogOut, Building2 } from 'lucide-react'
-import { useAuth } from '../contexts/AuthContext'
+import { LayoutDashboard, Users, GitBranch, Calendar, Megaphone, ClipboardList, Building2 } from 'lucide-react'
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -12,7 +11,6 @@ const navItems = [
 ]
 
 export default function Sidebar() {
-  const { user, logout } = useAuth()
   return (
     <aside className="w-60 bg-indigo-900 text-white flex flex-col">
       <div className="p-5 flex items-center gap-2 border-b border-indigo-800">
@@ -28,10 +26,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <div className="p-3 border-t border-indigo-800">
-        <div className="px-3 py-2 text-sm text-indigo-300">{user?.username}</div>
-        <button onClick={logout} className="flex items-center gap-2 w-full px-3 py-2 text-sm text-indigo-300 hover:text-white hover:bg-indigo-800 rounded-lg transition-colors">
-          <LogOut size={15} /> Sign out
-        </button>
+        <div className="px-3 py-2 text-sm text-indigo-300">HR Management System</div>
       </div>
     </aside>
   )
